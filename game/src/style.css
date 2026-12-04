@@ -1,0 +1,80 @@
+/* Kestrel — interface styling: deep-space panels, amber ship accents. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #05070f; }
+body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: #dfe8ff; }
+
+#stage { position: relative; width: 1280px; height: 800px; margin: 0 auto; overflow: hidden; background: #070b1a; }
+#sky { display: block; width: 1280px; height: 800px; }
+
+#hud {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px;
+  background: linear-gradient(180deg, rgba(5, 8, 20, 0.92), rgba(5, 8, 20, 0.55) 80%, transparent);
+  pointer-events: none;
+}
+.hud-title { font-size: 17px; font-weight: 800; letter-spacing: 2px; color: #ffd76a; white-space: nowrap; }
+.hud-title span { font-size: 10px; font-weight: 400; letter-spacing: 1px; color: #93a5cf; }
+.hud-meters { display: flex; gap: 12px; align-items: center; }
+.meter { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+.meter label { color: #93a5cf; letter-spacing: 1px; font-size: 10px; }
+.meter b { font-size: 14px; color: #fff; min-width: 20px; text-align: right; }
+.bar { width: 72px; height: 10px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(140, 180, 255, 0.35); border-radius: 5px; overflow: hidden; }
+.bar div { height: 100%; transition: width 0.2s; }
+
+#logPanel {
+  position: absolute; top: 58px; right: 12px; width: 300px;
+  background: rgba(8, 14, 34, 0.82); border: 1px solid rgba(140, 180, 255, 0.35);
+  border-radius: 8px; padding: 10px 12px;
+}
+#logPanel h2 { margin: 0 0 6px; font-size: 12px; letter-spacing: 3px; color: #7fe3ff; }
+#logList { margin: 0; padding: 0; list-style: none; font-size: 12px; line-height: 1.45; }
+#logList li { padding: 4px 0; border-top: 1px solid rgba(140, 180, 255, 0.14); color: #c6d4f5; }
+#logList li:first-child { border-top: none; color: #fff; }
+#targetBox { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(140, 180, 255, 0.35); font-size: 12px; color: #ffd76a; }
+#actionBox { margin-top: 6px; font-size: 12px; color: #8dff9e; min-height: 16px; }
+
+#hint {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  padding: 8px 12px; font-size: 11px; color: #93a5cf;
+  background: linear-gradient(0deg, rgba(5, 8, 20, 0.92), transparent);
+  pointer-events: none;
+}
+#hint b { color: #dfe8ff; }
+
+.overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(4, 6, 16, 0.72);
+}
+.overlay.hidden { display: none; }
+.card {
+  width: 620px; max-height: 92%; overflow: auto;
+  background: rgba(8, 14, 34, 0.95); border: 1px solid rgba(140, 180, 255, 0.4);
+  border-radius: 12px; padding: 28px 32px; text-align: center;
+  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.6);
+}
+.kicker { margin: 0; font-size: 11px; letter-spacing: 4px; color: #7fe3ff; }
+.card h1 { margin: 6px 0 0; font-size: 52px; letter-spacing: 10px; color: #ffd76a; }
+.sub { margin: 0 0 14px; font-style: italic; color: #93a5cf; letter-spacing: 2px; }
+.story { font-size: 14px; line-height: 1.6; text-align: left; }
+.rules { text-align: left; font-size: 13px; line-height: 1.7; padding-left: 20px; }
+.rules b { color: #ffd76a; }
+.card button {
+  margin-top: 10px; padding: 13px 30px; font-size: 15px; font-weight: 700; letter-spacing: 2px;
+  color: #0a0f22; background: #ffd76a; border: none; border-radius: 8px; cursor: pointer;
+}
+.card button:hover { background: #ffe08a; }
+.keys { font-size: 12px; color: #93a5cf; }
+#endStats { text-align: left; font-size: 14px; line-height: 1.8; margin: 10px auto; width: 320px; }
+#endStats dt { float: left; color: #93a5cf; }
+#endStats dd { margin-left: 170px; text-align: right; font-weight: 700; }
+
+#toast {
+  position: absolute; top: 64px; left: 50%; transform: translateX(-50%);
+  background: rgba(8, 14, 34, 0.9); border: 1px solid rgba(140, 180, 255, 0.4);
+  border-radius: 6px; padding: 8px 16px; font-size: 13px; color: #fff;
+  opacity: 0; transition: opacity 0.3s; pointer-events: none; max-width: 640px; text-align: center;
+}
+#toast.show { opacity: 1; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

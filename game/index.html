@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel — A Starlight Cartography</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="sky" width="1280" height="800" aria-label="Kestrel: pilot a survey ship across a star sector, chart planets, manage fuel, and log what you find"></canvas>
+
+  <header id="hud">
+    <div class="hud-title">KESTREL <span>· SSV Kestrel · Sector LYRA-9</span></div>
+    <div class="hud-meters">
+      <div class="meter"><label>FUEL</label><div class="bar"><div id="fuelBar"></div></div><b id="fuelText">100</b></div>
+      <div class="meter"><label>HULL</label><div class="bar"><div id="hullBar"></div></div><b id="hullText">100</b></div>
+      <div class="meter"><label>DATA</label><b id="dataText">0</b></div>
+      <div class="meter"><label>CREDITS</label><b id="creditsText">40</b></div>
+      <div class="meter"><label>CHARTED</label><b id="chartedText">0 / 6</b></div>
+      <div class="meter"><label>SOL</label><b id="solText">1</b></div>
+    </div>
+  </header>
+
+  <aside id="logPanel">
+    <h2>SHIP'S LOG</h2>
+    <ol id="logList"></ol>
+    <div id="targetBox">No target — click a planet to set a course.</div>
+    <div id="actionBox"></div>
+  </aside>
+
+  <footer id="hint">
+    <span><b>W A S D</b> / arrows — thrust</span>
+    <span><b>Click</b> — set nav beacon</span>
+    <span><b>Space</b> (hold) — scan nearby planet</span>
+    <span><b>E</b> — investigate anomaly</span>
+    <span><b>F</b> — buy fuel at Port Meridian</span>
+    <span><b>C</b> — sell data at Port Meridian</span>
+    <span><b>P</b> — pause · <b>M</b> — mute</span>
+  </footer>
+
+  <div id="titleScreen" class="overlay">
+    <div class="card">
+      <p class="kicker">SECTOR LYRA-9 · SURVEY EXPEDITION 07</p>
+      <h1>KESTREL</h1>
+      <p class="sub">A starlight cartography</p>
+      <p class="story">You are the cartographer of the survey ship <b>Kestrel</b>. Six worlds in this sector have
+      never been charted. Fly out from Port Meridian, scan each planet, investigate the strange signals
+      between them — and mind your fuel. Every burn is a decision: the far worlds pay the most, but the
+      road home is long. Chart all six, then bring the Kestrel home.</p>
+      <ul class="rules">
+        <li>Thrust burns fuel. Drift is free — plan your burns.</li>
+        <li>Hold <b>Space</b> near a planet, slow and steady, to scan it.</li>
+        <li>Anomalies hide caches — and hazards. Investigate with <b>E</b>.</li>
+        <li>Dock at Port Meridian to sell data (<b>C</b>) and buy fuel (<b>F</b>).</li>
+        <li>Asteroids hurt. Empty tanks strand you. Chart all six worlds to finish.</li>
+      </ul>
+      <button id="launchButton">LAUNCH THE KESTREL</button>
+      <p class="keys">WASD / arrows to thrust · mouse to set a beacon · Space to scan</p>
+    </div>
+  </div>
+
+  <div id="endScreen" class="overlay hidden">
+    <div class="card">
+      <p class="kicker" id="endKicker">EXPEDITION COMPLETE</p>
+      <h1 id="endTitle">Sector Charted</h1>
+      <p class="story" id="endStory"></p>
+      <dl id="endStats"></dl>
+      <button id="againButton">FLY AGAIN</button>
+      <p class="keys">Press R to restart</p>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
